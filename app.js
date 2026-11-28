@@ -759,7 +759,7 @@ function renderPenalties() {
   const totOut = rows.reduce((s, r) => s + Math.max(0, r.outstanding), 0);
 
   summary.innerHTML =
-    `The pot: <strong>${money(totOwed)}</strong> owed &middot; ` +
+    `The pot: <strong>${money(totOwed)}</strong> penalties &middot; ` +
     `<strong>${money(totPaid)}</strong> collected &middot; ` +
     `<strong class="out">${money(totOut)}</strong> outstanding ` +
     `<span class="muted">(${money(penaltyPerDay())} per missed day)</span>`;
