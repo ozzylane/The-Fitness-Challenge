@@ -308,6 +308,11 @@ function challengeWeek(day = challengeDay()) {
   return Math.max(1, Math.ceil(day / 7));
 }
 
+/** Sort: people still in first, dropouts at the bottom; A–Z within each group. */
+function activeFirstByName(a, b) {
+  return Number(!!a.quitDate) - Number(!!b.quitDate) || a.name.localeCompare(b.name);
+}
+
 function isQuit(personId) {
   const p = state.people.find((x) => x.id === personId);
   return !!(p && p.quitDate);
@@ -661,7 +666,7 @@ function renderGrid() {
   }
   head += `<th class="mtd" title="Days completed this month">✓</th></tr></thead>`;
 
-  const people = state.people.slice().sort((a, b) => a.name.localeCompare(b.name));
+  const people = state.people.slice().sort(activeFirstByName);
   let body = "<tbody>";
   for (const p of people) {
     let mtd = 0;
@@ -876,7 +881,7 @@ function renderPeopleList() {
   }
   el.innerHTML = state.people
     .slice()
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .sort(activeFirstByName)
     .map((p) => {
       const out = !!p.quitDate;
       const label = out
